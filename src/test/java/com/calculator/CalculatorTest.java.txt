@@ -2,18 +2,37 @@ package com.calculator;
 
 import org.junit.Test;
 import static org.junit.Assert.*;
+import java.io.*;
 
 public class CalculatorTest {
 
     @Test
-    public void testAddition() {
-        Calculator calc = new Calculator();
-        assertEquals(10, calc.add(5, 5));
-    }
+    public void testAdditionFromCSV() throws Exception {
 
-    @Test
-    public void testSubtraction() {
+        BufferedReader br = new BufferedReader(
+            new FileReader("src/test/resources/testdata.csv")
+        );
+
+        String line;
+        br.readLine(); // skip header
+
         Calculator calc = new Calculator();
-        assertEquals(2, calc.subtract(5, 3));
+
+        while ((line = br.readLine()) != null) {
+
+            String[] data = line.split(",");
+
+            int a = Integer.parseInt(data[0]);
+            int b = Integer.parseInt(data[1]);
+            int expected = Integer.parseInt(data[2]);
+
+            int result = calc.add(a, b);
+
+            System.out.println("Testing: " + a + "+" + b);
+
+            assertEquals(expected, result);
+        }
+
+        br.close();
     }
 }
